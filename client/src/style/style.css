@@ -1,0 +1,328 @@
+/* =========================
+   App Container & General
+========================= */
+
+body {
+    background: linear-gradient(120deg, #f0f4f8 0%, #e9ecef 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 16px 64px 16px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    min-height: 90vh;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+
+/* =========================
+   Task Card
+========================= */
+
+.task-card {
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    background: #fafbfc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 18px;
+    padding: 24px 20px 18px 20px;
+    transition: box-shadow 0.2s, border 0.2s;
+    position: relative;
+}
+
+.task-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 123, 255, 0.08);
+    border-color: #007bff33;
+}
+
+.task-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.3rem;
+    color: #007bff;
+}
+
+.task-content p {
+    margin: 4px 0;
+    color: #444;
+    font-size: 1rem;
+}
+
+.edit-buttons,
+.task-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn,
+.details-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.edit-btn {
+    background: #007bff;
+    color: #fff;
+}
+
+.edit-btn:hover {
+    background: #0056b3;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: #fff;
+}
+
+.delete-btn:hover {
+    background: #a71d2a;
+}
+
+.save-btn {
+    background: #28a745;
+    color: #fff;
+}
+
+.save-btn:hover {
+    background: #1e7e34;
+}
+
+.cancel-btn {
+    background: #6c757d;
+    color: #fff;
+}
+
+.cancel-btn:hover {
+    background: #343a40;
+}
+
+.details-btn {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.details-btn:hover {
+    background: #117a8b;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 700px) {
+    .app-container {
+        padding: 8px 2px 32px 2px;
+    }
+    .task-card {
+        padding: 14px 6px 10px 6px;
+    }
+    .page-title {
+        font-size: 1.3rem;
+    }
+}
+
+
+/* =========================
+   Edit Form
+========================= */
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    font-family: 'Arial', sans-serif;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus,
+.edit-form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.edit-form button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.edit-form button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   Details Popup
+========================= */
+
+
+/* Fullscreen semi-transparent overlay */
+
+.details-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+
+/* Card container */
+
+.details-content {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    max-width: 500px;
+    width: 90%;
+    text-align: left;
+    animation: slideUp 0.3s ease-in-out;
+    font-family: 'Arial', sans-serif;
+}
+
+
+/* Title */
+
+.details-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+    color: #333;
+}
+
+
+/* Paragraphs */
+
+.details-content p {
+    margin: 8px 0;
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+
+/* Strong label */
+
+.details-content strong {
+    color: #222;
+}
+
+
+/* Close button */
+
+.close-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.close-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   Animations
+========================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+    gap: 6px;
+}
+
+.pagination button {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.pagination button:hover {
+    background-color: #f0f0f0;
+}
+
+.pagination .active-page {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
